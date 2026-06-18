@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MappingForAll — Carte mentale</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="toolbar">
+        <div class="toolbar-group">
+          <button id="btn-new" title="Nouvelle carte">📄 Nouvelle</button>
+          <button id="btn-open-json" title="Ouvrir une carte (.json)">📂 Ouvrir</button>
+          <button id="btn-save-json" title="Enregistrer la carte (.json)">💾 Enregistrer</button>
+          <button id="btn-import-md" title="Importer un fichier Markdown (.md)">⬇️ Importer .md</button>
+        </div>
+        <div class="toolbar-group">
+          <button id="btn-add-child" title="Ajouter un enfant (Tab)">➕ Enfant</button>
+          <button id="btn-add-sibling" title="Ajouter un frère (Entrée)">➕ Frère</button>
+          <button id="btn-delete" title="Supprimer le nœud (Suppr)">🗑️ Supprimer</button>
+        </div>
+        <div class="toolbar-group">
+          <button id="btn-zoom-out" title="Zoom -">➖</button>
+          <button id="btn-zoom-reset" title="Réinitialiser la vue">🎯</button>
+          <button id="btn-zoom-in" title="Zoom +">➕</button>
+        </div>
+      </header>
+      <main id="canvas-wrapper">
+        <svg id="canvas" xmlns="http://www.w3.org/2000/svg"></svg>
+      </main>
+      <footer class="statusbar">
+        <span id="status-text">Double-clic pour éditer · Tab = enfant · Entrée = frère · Suppr = supprimer · Glisser pour déplacer la vue</span>
+      </footer>
+    </div>
+    <input type="file" id="file-input-json" accept="application/json" hidden />
+    <input type="file" id="file-input-md" accept=".md,text/markdown" hidden />
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
